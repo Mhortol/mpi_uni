@@ -56,7 +56,7 @@ int main(int argc, char *argv[]) {
         t_start = MPI_Wtime();   // Algoritmo vykdymo pradzios laikas
     }
     //----- Atstumu matricos skaiciavimas -------------------------------------
-    localDistanceMatrix = new double*[chunk1];
+    double **localDistanceMatrix = new double*[chunk1];
     MPI_Barrier(MPI_COMM_WORLD);
 
     for (int i = 0; i < chunk1; i++)
@@ -86,7 +86,7 @@ int main(int argc, char *argv[]) {
     cout << "Matricos skaiciavimo trukme: " << t_matrix - t_start << endl;
 
     //----- Pradines naujo ir geriausio sprendiniu reiksmes -------------------
-    chunk = permutations(numCL, numX) / numProcs;
+    int chunk = permutations(numCL, numX) / numProcs;
 
     int solutions[numX];
 
