@@ -40,23 +40,22 @@ int permutations(int n, int r);
 //=============================================================================
 
 int main(int argc, char *argv[]) {
-    //omp_set_num_threads(THREAD_NUMBER);
-    loadDemandPoints();             // Duomenu nuskaitymas is failo
-    double t_start = MPI_Wtime();//getTime();     // Algoritmo vykdymo pradzios laikas
-
     int id, numProcs;
-    //omp_set_num_threads(THREAD_NUMBER);
+    MPI_Init(&argc, &argv);
+    MPI_Comm_rank(MPI_COMM_WORLD, &id);
+    MPI_Comm_size(MPI_COMM_WORLD, &numProcs);
 
+    int chunk1 = numDP / numProcs;
+    
+    if (id == 0)
+    {
+        loadDemandPoints();             // Duomenu nuskaitymas is failo
+        double t_start = MPI_Wtime();   // Algoritmo vykdymo pradzios laikas
+    }
     //----- Atstumu matricos skaiciavimas -------------------------------------
-    distanceMatrix = new double*[numDP];
-
+    distanceMatrix = new double*[chunk1];
+        
     int *R;
-
-//    MPI_Init(&argc, &argv);
-//    MPI_Comm_rank(MPI_COMM_WORLD, &id);
-//    MPI_Comm_size(MPI_COMM_WORLD, &numProcs);
-
-    int chunk = numDP / numProcs;
 
     printf("%d %d %d\n", chunk, numProcs, id);
 
@@ -66,16 +65,13 @@ int main(int argc, char *argv[]) {
         for (int i = 0/*id*/; i < numDP; i += 1/*numProcs*/) {
                 distanceMatrix[i] = new double[i+1];
                 for (int j=0; j<=i; j++) {
-                        distanceMatrix[i][j] = HaversineDistance(demandPoints[i][0], demandPoints[i][1]>                }
+                        distanceMatrix[i][j] = HaversineDistance(demandPoints[i][0], demandPoints[i][1], demandPoints[j][0], demandPoints[j][1]);
+                    }
         }
     //}
     double t_matrix = MPI_Wtime();//getTime();
 
 //    MPI_Barrier(MPI_COMM_WORLD);
-
-    MPI_Init(&argc, &argv);
-    MPI_Comm_rank(MPI_COMM_WORLD, &id);
-    MPI_Comm_size(MPI_COMM_WORLD, &numProcs);
 
     if (id == 0)
     cout << "Matricos skaiciavimo trukme: " << t_matrix - t_start << endl;
