@@ -60,7 +60,7 @@ int main(int argc, char *argv[]) {
 
     for (int i = 0; i < chunk1; i++)
     {
-        printf("%f %f %f", localDemanPoints[i][0], localDemanPoints[i][1], localDemanPoints[i][2]);
+        printf("%f %f %f", localDemandPoints[i][0], localDemandPoints[i][1], localDemandPoints[i][2]);
     }
 
     int *R;
