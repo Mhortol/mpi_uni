@@ -41,6 +41,7 @@ int permutations(int n, int r);
 
 int main(int argc, char *argv[]) {
     int id, numProcs;
+    double t_start;
     MPI_Init(&argc, &argv);
     MPI_Comm_rank(MPI_COMM_WORLD, &id);
     MPI_Comm_size(MPI_COMM_WORLD, &numProcs);
@@ -52,7 +53,7 @@ int main(int argc, char *argv[]) {
     {
         loadDemandPoints();             // Duomenu nuskaitymas is failo
         MPI_Scatter(demandPoints, numDP, MPI_DOUBLE, localDemandPoints, chunk1, MPI_DOUBLE, 0, MPI_COMM_WORLD);
-        double t_start = MPI_Wtime();   // Algoritmo vykdymo pradzios laikas
+        t_start = MPI_Wtime();   // Algoritmo vykdymo pradzios laikas
     }
     //----- Atstumu matricos skaiciavimas -------------------------------------
     localDistanceMatrix = new double*[chunk1];
@@ -65,7 +66,7 @@ int main(int argc, char *argv[]) {
 
     int *R;
 
-    printf("%d %d %d\n", chunk, numProcs, id);
+    //printf("%d %d %d\n", chunk, numProcs, id);
 
     //#pragma omp parallel private(id)
     //{
