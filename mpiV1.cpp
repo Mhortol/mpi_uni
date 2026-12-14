@@ -46,15 +46,23 @@ int main(int argc, char *argv[]) {
     MPI_Comm_size(MPI_COMM_WORLD, &numProcs);
 
     int chunk1 = numDP / numProcs;
+    double **localDemandPoints = new double*[chunk1];
     
     if (id == 0)
     {
         loadDemandPoints();             // Duomenu nuskaitymas is failo
+        MPI_Scatter(demandPoints, numDP, MPI_DOUBLE, localDemandPoints, chunk1, MPI_DOUBLE, 0, MPI_COMM_WORLD);
         double t_start = MPI_Wtime();   // Algoritmo vykdymo pradzios laikas
     }
     //----- Atstumu matricos skaiciavimas -------------------------------------
-    distanceMatrix = new double*[chunk1];
-        
+    localDistanceMatrix = new double*[chunk1];
+    MPI_Barrier(MPI_COMM_WORLD);
+
+    for (int i = 0; i < chunk1; i++)
+    {
+        printf("%f %f %f", localDemanPoints[i][0], localDemanPoints[i][1], localDemanPoints[i][2]);
+    }
+
     int *R;
 
     printf("%d %d %d\n", chunk, numProcs, id);
